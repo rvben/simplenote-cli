@@ -30,7 +30,7 @@ path = "src/bin/simplenote.rs"
 clap = { version = "4", features = ["derive"] }
 clap_complete = "4"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 thiserror = "2"
 # Keep public roots available while also trusting enterprise/system CAs.
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls", "rustls-tls-native-roots", "system-proxy", "socks"] }
