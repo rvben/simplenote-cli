@@ -99,7 +99,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build native binary wheel
-        run: uvx --from 'maturin>=1.8,<2' --with ziglang maturin build --locked --release --target ${{ matrix.target }} ${{ matrix.maturin_args }} --out dist/wheels
+        run: uvx --from maturin==1.14.1 --with ziglang==0.17.1 maturin build --locked --release --target ${{ matrix.target }} ${{ matrix.maturin_args }} --out dist/wheels
       - name: Validate wheel metadata
         run: uvx --from twine==6.2.0 twine check --strict dist/wheels/*.whl
       - name: Install and smoke test wheel
@@ -162,7 +162,7 @@ jobs:
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
           python-version: '3.12'
-      - run: uvx --from 'maturin>=1.8,<2' maturin sdist --out dist/sdist
+      - run: uvx --from maturin==1.14.1 maturin sdist --out dist/sdist
       - run: uvx --from twine==6.2.0 twine check --strict dist/sdist/*.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
