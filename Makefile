@@ -1,4 +1,8 @@
-.PHONY: build release test lint fmt check conformance package-check clean install release-patch release-minor release-major update-deps
+PYTHON ?= python3
+# The minimum supported Rust version, as a rustup toolchain name.
+MSRV = $(shell sed -n 's/^rust-version = "\([0-9]*\.[0-9]*\)"$$/\1.0/p' Cargo.toml)
+
+.PHONY: build release test lint fmt check msrv conformance package-check clean install release-patch release-minor release-major update-deps
 
 build:
 	cargo build --locked
@@ -8,9 +12,9 @@ release:
 
 test:
 	cargo test --locked
-	python3 scripts/smoke-tui-pty.py
-	python3 scripts/smoke-login-pty.py
-	python3 scripts/smoke-output-pty.py
+	$(PYTHON) scripts/smoke-tui-pty.py
+	$(PYTHON) scripts/smoke-login-pty.py
+	$(PYTHON) scripts/smoke-output-pty.py
 
 lint:
 	cargo fmt -- --check
@@ -20,6 +24,10 @@ fmt:
 	cargo fmt
 
 check: lint test
+
+# Check that the crate builds on the declared minimum supported Rust version.
+msrv:
+	cargo +$(MSRV) check --locked
 
 # Score the binary against The CLI Spec (clispec.dev). Requires `clispec`.
 conformance: release
